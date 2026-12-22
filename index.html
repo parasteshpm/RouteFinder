@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fastest Route Finder</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Fastest Route Finder</h1>
+    <p class="subtitle">Pick two locations on the city map — every one-way road shows its travel time in minutes, and the quickest route is highlighted.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel panel-controls" aria-label="Route controls and result">
+      <h2>Plan your route</h2>
+      <div class="field">
+        <label for="start-select">Start</label>
+        <select id="start-select" class="sr-only-select" tabindex="-1" aria-hidden="true"></select>
+      </div>
+      <div class="field">
+        <label for="dest-select">Destination</label>
+        <select id="dest-select" class="sr-only-select" tabindex="-1" aria-hidden="true"></select>
+      </div>
+      <p class="instruction" id="instruction">Click a location on the map to set the start.</p>
+      <div class="actions">
+        <button type="button" id="find-btn">Find Route</button>
+        <button type="button" id="clear-btn" class="secondary">Clear</button>
+      </div>
+      <div class="result" id="result" aria-live="polite">
+        <p id="verdict" class="verdict idle">Click a location on the map to set the start.</p>
+        <div id="details" class="details"></div>
+      </div>
+    </section>
+
+    <section class="panel panel-map" aria-label="City map">
+      <h2>City map</h2>
+      <svg id="map" viewBox="0 0 960 600" role="img"
+           aria-label="Interactive city map. Each circle is a location, arrows show one-way roads and numbers show travel time in minutes. Choose a start location, then a destination.">
+        <g id="edge-layer"></g>
+        <g id="node-layer"></g>
+        <g id="tag-layer"></g>
+      </svg>
+      <ul class="legend" aria-label="Map legend">
+        <li><span class="sw sw-road" aria-hidden="true"></span>Normal road — arrow shows direction</li>
+        <li><span class="sw sw-route" aria-hidden="true"></span>Fastest route (highlighted)</li>
+        <li><span class="sw sw-start" aria-hidden="true"></span>Start</li>
+        <li><span class="sw sw-end" aria-hidden="true"></span>Destination</li>
+        <li><span class="sw sw-stop" aria-hidden="true"></span>Stop along the way</li>
+        <li><span class="sw sw-min" aria-hidden="true">2</span>Travel-time label (minutes)</li>
+      </ul>
+      <p class="view-hint">Tip: click a circle to set the start, then another for the destination — Tab + Enter works too. Roads only travel the way their arrows point.</p>
+    </section>
+  </main>
+
+  <noscript>
+    <p class="noscript-note">This page needs JavaScript: it loads the map data from graph.json, draws the city map and calculates the fastest route. Please enable JavaScript and reload.</p>
+  </noscript>
+</div>
+
+<script type="module" src="app.js" defer></script>
+</body>
+</html>

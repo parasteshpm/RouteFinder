@@ -1,0 +1,400 @@
+/* Fastest Route Finder — design language mirrored from ui-reference/Box-Fit Checker.html */
+
+:root{
+  --bg:#1c001b;
+  --pink:#ed66e4;
+  --pink-soft:#f2a6ea;
+  --purple:#9d6cf5;
+  --purple-soft:#b49aff;
+  --blue:#4a50a8;
+  --text:#efe6fb;
+  --muted:#c3aed6;
+  --muted-2:#a291bd;
+  --red:#ff657a;
+  --red-soft:#ff8b9a;
+  --line:rgba(150,100,255,.32);
+  color-scheme:dark;
+}
+*{ box-sizing:border-box; }
+html,body{ margin:0; padding:0; }
+body{
+  min-height:100vh;
+  min-height:100svh;
+  background:
+    radial-gradient(1100px 520px at 78% -8%, rgba(140,95,255,.10), transparent 60%),
+    radial-gradient(900px 520px at 6% 108%, rgba(74,80,168,.20), transparent 55%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.45;
+  -webkit-text-size-adjust:100%;
+}
+
+/* ---------- page scaffold (compacted so a laptop viewport fits) ---------- */
+.wrap{ max-width:1060px; margin:0 auto; padding:clamp(14px,3vw,24px); }
+header{ margin-bottom:clamp(10px,1.8vw,16px); }
+h1{
+  margin:0 0 4px; font-size:clamp(1.45rem,3.4vw,1.9rem); letter-spacing:.5px;
+  color:#d7c7ff; text-shadow:0 0 18px rgba(150,100,255,.55);
+}
+.subtitle{ margin:0; color:var(--muted); font-size:clamp(.9rem,2vw,1rem); }
+.layout{ display:grid; grid-template-columns:1fr; gap:clamp(12px,2vw,18px); align-items:start; }
+@media (min-width:880px){
+  .layout{ grid-template-columns:minmax(320px,400px) 1fr; }
+}
+.panel{
+  background:rgba(255,255,255,.035);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:clamp(14px,2.4vw,20px);
+  box-shadow:0 0 26px rgba(150,100,255,.10), inset 0 0 46px rgba(150,100,255,.05);
+  min-width:0;
+}
+h2{
+  margin:0 0 10px; font-size:1rem; letter-spacing:1.2px; text-transform:uppercase;
+  color:var(--purple-soft); text-shadow:0 0 12px rgba(150,100,255,.4);
+}
+
+/* ---------- controls ---------- */
+.field{ min-width:0; margin-bottom:10px; position:relative; }
+label{ display:block; font-size:.85rem; color:var(--muted); margin-bottom:4px; font-weight:600; }
+select{
+  width:100%; font:inherit; font-size:16px; padding:8px 32px 8px 10px; color:#fbefff;
+  background-color:rgba(16,2,20,.65);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23b49aff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  border:1px solid rgba(150,100,255,.42);
+  border-radius:9px; outline:none;
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  transition:border-color .15s, box-shadow .15s;
+  cursor:pointer;
+}
+select:focus{
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(150,100,255,.20), 0 0 16px rgba(150,100,255,.30);
+}
+select option{ background:#24012b; color:#efe6fb; }
+.instruction{
+  margin:3px 1px 0; font-size:.9rem; line-height:1.4; color:var(--muted-2);
+}
+.actions{ display:grid; gap:8px; margin-top:10px; }
+.actions button{ margin-top:0; }
+button{
+  width:100%; margin-top:10px; padding:11px 16px;
+  font:inherit; font-size:1rem; font-weight:800; letter-spacing:.4px;
+  color:#1f0038;
+  background:linear-gradient(135deg,#c9a4ff,#a97af7 55%,#8f5cf0);
+  border:none; border-radius:12px; cursor:pointer;
+  box-shadow:0 0 20px rgba(150,100,255,.45), 0 5px 16px rgba(0,0,0,.45);
+  transition:filter .15s, transform .08s;
+}
+button:hover{ filter:brightness(1.09) saturate(1.05); }
+button:active{ transform:scale(.985); }
+button:focus-visible{ outline:2px solid #d7c7ff; outline-offset:2px; }
+button:disabled{ opacity:.55; cursor:not-allowed; }
+button.secondary{
+  background:rgba(16,2,20,.55);
+  color:#d7c7ff;
+  border:1px solid rgba(150,100,255,.5);
+  box-shadow:0 0 14px rgba(150,100,255,.18), 0 4px 12px rgba(0,0,0,.35);
+}
+
+/* ---------- result block ---------- */
+.result{
+  margin-top:12px;
+  padding:clamp(10px,1.8vw,14px);
+  border:1px dashed rgba(150,100,255,.35);
+  border-radius:12px;
+  background:rgba(150,100,255,.06);
+}
+.verdict{ margin:0 0 3px; font-weight:800; letter-spacing:.4px; overflow-wrap:break-word; line-height:1.2; }
+.verdict.idle{ color:var(--muted-2); font-size:clamp(1rem,2.4vw,1.15rem); }
+.verdict.ok{
+  color:var(--purple-soft); font-size:clamp(1.45rem,3vw,2rem);
+  text-shadow:0 0 22px rgba(150,100,255,.65);
+}
+.verdict.same{
+  color:var(--purple-soft); font-size:clamp(1.1rem,2.6vw,1.3rem);
+  text-shadow:0 0 14px rgba(150,100,255,.45);
+}
+.verdict.bad{
+  color:var(--red); font-size:clamp(1.3rem,3vw,1.6rem);
+  text-shadow:0 0 22px rgba(255,101,122,.55);
+}
+.details p{ margin:4px 0 0; font-size:.92rem; color:#cdbbe4; }
+.details strong.bad{ color:var(--red-soft); }
+.chips{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0 0; }
+.chip{
+  display:inline-flex; align-items:center; gap:7px; padding:4px 10px;
+  background:rgba(16,2,20,.6);
+  border:1px solid rgba(150,100,255,.42);
+  border-radius:999px;
+  font-size:.88rem; color:#e6d9ff; white-space:nowrap;
+}
+.chip strong{ color:var(--pink-soft); letter-spacing:.5px; }
+.chip.is-start{ border-color:rgba(237,102,228,.75); box-shadow:0 0 8px rgba(237,102,228,.25); }
+.chip.is-end{ border-color:rgba(180,154,255,.85); box-shadow:0 0 8px rgba(180,154,255,.3); }
+.chip-arrow{ color:var(--muted-2); font-weight:700; }
+.legs{
+  list-style:none; margin:10px 0 0; padding:0;
+  display:grid; gap:5px; counter-reset:leg;
+}
+.legs li{
+  display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+  padding:6px 10px; font-size:.9rem; color:#cdbbe4;
+  background:rgba(16,2,20,.45);
+  border:1px solid rgba(150,100,255,.22);
+  border-radius:9px;
+}
+.legs li::before{ counter-increment:leg; content:counter(leg) "."; color:var(--muted-2); font-weight:700; flex:0 0 auto; }
+.leg-road{ min-width:0; overflow-wrap:anywhere; }
+.leg-min{ color:var(--pink-soft); font-weight:800; white-space:nowrap; }
+.legs li.total{ border-color:rgba(237,102,228,.45); background:rgba(237,102,228,.07); }
+.legs li.total .leg-min{ color:var(--purple-soft); }
+
+/* ---------- map ---------- */
+/* Width-driven with an explicit ratio; on desktop a max-height cap shrinks the
+   box when needed — the SVG content letterboxes (default preserveAspectRatio),
+   so the drawing (incl. bottom-row node T) is scaled, never cropped. */
+#map{
+  display:block; width:100%; height:auto; aspect-ratio:960/600; margin-top:2px;
+  user-select:none; -webkit-user-select:none;
+  touch-action:manipulation;
+}
+#map text{ pointer-events:none; user-select:none; -webkit-user-select:none; }
+#map .edge, #map .tag{ pointer-events:none; }
+
+.edge{ transition:opacity .3s; }
+.edge .road{ stroke:#6f78d8; stroke-width:3; stroke-linecap:round; }
+.edge .head{ fill:#6f78d8; }
+.edge .wlabel{
+  font-size:14.5px; font-weight:700; fill:#c3aed6;
+  paint-order:stroke; stroke:rgba(16,2,20,.92); stroke-width:3px; stroke-linejoin:round;
+}
+.edge.dim{ opacity:.45; }
+.edge.route .road{ stroke:var(--pink); stroke-width:4.5; filter:url(#glow-pink); }
+.edge.route .head{ fill:var(--pink-soft); filter:url(#glow-pink); }
+.edge.route .wlabel{ fill:#ffb9f2; font-weight:800; }
+
+.node{ cursor:pointer; transition:opacity .3s; }
+.node .hit{ cursor:pointer; }
+.node .main{
+  fill:rgba(16,2,20,.9);
+  stroke:var(--purple); stroke-width:2;
+  filter:url(#glow-soft);
+  transition:stroke .15s, stroke-width .15s;
+}
+.node .nid{ font-size:18px; font-weight:800; fill:var(--text); text-anchor:middle; }
+.node .hit{ fill:transparent; }
+.node .hit:focus{ outline:none; }
+.node .hit:focus-visible + .focus-ring,
+.node .hit:focus + .focus-ring{ opacity:1; }
+.node .focus-ring{
+  fill:none; stroke:#d7c7ff; stroke-width:2; stroke-dasharray:4 3;
+  opacity:0; transition:opacity .15s; pointer-events:none;
+}
+/* hover / keyboard focus glow (kept before state classes so start/end keep their look) */
+.node:hover .main,
+.node:focus-within .main{ stroke:var(--pink-soft); filter:url(#glow-hover); }
+
+.node.dim{ opacity:.4; }
+.node.route-stop .main{ stroke:var(--pink-soft); stroke-width:2.6; filter:url(#glow-pink-soft); }
+.node.route-stop .nid{ fill:#ffe1fb; }
+.node.is-start .main{ stroke:var(--pink); stroke-width:3.5; fill:rgba(237,102,228,.20); filter:url(#glow-pink); }
+.node.is-start .nid{ fill:var(--pink-soft); }
+.node.is-end .main{ stroke:var(--purple-soft); stroke-width:3.5; fill:rgba(157,108,245,.30); filter:url(#glow-purple); }
+.node.is-end .nid{ fill:#d7c7ff; }
+
+.tag rect{ stroke-width:1.5; }
+.tag text{ font-size:12.5px; font-weight:800; letter-spacing:1.2px; text-anchor:middle; }
+.tag.start rect{ fill:rgba(237,102,228,.16); stroke:var(--pink); }
+.tag.start text{ fill:var(--pink-soft); }
+.tag.end rect{ fill:rgba(157,108,245,.18); stroke:var(--purple-soft); }
+.tag.end text{ fill:#d7c7ff; }
+.tag.both rect{ fill:rgba(157,108,245,.16); stroke:var(--pink); }
+.tag.both text{ fill:#ffe1fb; }
+
+/* ---------- legend + hint ---------- */
+.legend{ list-style:none; margin:10px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:6px 14px; }
+.legend li{ font-size:.86rem; color:var(--muted); display:flex; align-items:center; gap:7px; }
+.sw{ width:15px; height:15px; border-radius:3px; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; }
+.sw-road{ background:rgba(111,120,216,.30); border:2px solid #6f78d8; box-shadow:0 0 8px rgba(111,120,216,.55); }
+.sw-route{ background:rgba(237,102,228,.12); border:2px solid #ed66e4; box-shadow:0 0 8px rgba(237,102,228,.6); }
+.sw-start{ border-radius:50%; background:rgba(16,2,20,.9); border:2px solid #ed66e4; box-shadow:0 0 8px rgba(237,102,228,.7); }
+.sw-end{ border-radius:50%; background:rgba(16,2,20,.9); border:2px solid #b49aff; box-shadow:0 0 8px rgba(180,154,255,.7); }
+.sw-stop{ border-radius:50%; background:rgba(16,2,20,.9); border:2px solid #9d6cf5; }
+.sw-min{
+  width:auto; min-width:15px; padding:0 6px; border-radius:8px;
+  font-size:.72rem; font-weight:800; color:var(--pink-soft);
+  background:rgba(16,2,20,.9); border:1px solid rgba(150,100,255,.5);
+}
+.view-hint{ margin:8px 0 0; font-size:.86rem; color:var(--muted-2); }
+
+.noscript-note{
+  margin:14px 0 0; padding:12px 14px;
+  border:1px dashed rgba(255,101,122,.55);
+  border-radius:12px;
+  background:rgba(255,101,122,.08);
+  color:var(--red-soft); font-size:.95rem;
+}
+
+/* ---------- spec 10B: fit the whole app into the browser viewport (desktop) ----------
+   The .wrap column is capped at exactly the viewport height (hard height:100svh,
+   not min-height, so content can never push it taller). Every flexing descendant
+   uses flex-basis:0 + min-height:0 so no level contributes its content height:
+   .layout takes the leftover height as a minmax(0,1fr) grid row with stretched
+   panels, .result/.details take their leftovers, and .legs absorbs the shrink
+   with its own scrollbar. Long content is therefore contained by internal
+   scrolling / flex shrinking instead of growing the page. Page-level scrolling
+   is never hidden: nothing sets overflow:hidden on body/html/main — only the
+   legs list scrolls inside. */
+@media (min-width:880px){
+  .wrap{
+    display:flex; flex-direction:column;
+    height:100vh;  /* fallback for browsers without svh units */
+    height:100svh; /* hard cap: the column must not grow past the viewport */
+    padding:16px clamp(16px,2.5vw,24px) 14px;
+  }
+  header{ flex:0 0 auto; margin-bottom:10px; }
+
+  .layout{
+    flex:1 1 0%; /* basis 0: takes exactly the leftover height, no content contribution */
+    min-height:0;
+    grid-template-rows:minmax(0,1fr);
+    align-items:stretch;
+    gap:16px;
+  }
+
+  .panel{ display:flex; flex-direction:column; min-height:0; padding:14px 16px; }
+  .panel > h2{ flex:0 0 auto; }
+
+  /* left panel: controls keep their natural height, the result block flexes into
+     leftover space and the leg-by-leg list scrolls internally */
+  .panel-controls .field,
+  .panel-controls .instruction,
+  .panel-controls .actions{ flex:0 0 auto; }
+  .result{ flex:1 1 0%; min-height:0; display:flex; flex-direction:column; }
+  #verdict{ flex:0 0 auto; }
+  .details{ flex:1 1 0%; min-height:0; display:flex; flex-direction:column; }
+  .details > p,
+  .details > .chips{ flex:0 0 auto; }
+  .legs{
+    flex:1 1 0%; /* fills the leftover result space and scrolls internally */
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    overscroll-behavior:contain;
+    padding-right:4px;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(150,100,255,.55) transparent;
+  }
+  .legs::-webkit-scrollbar{ width:8px; }
+  .legs::-webkit-scrollbar-track{ background:transparent; }
+  .legs::-webkit-scrollbar-thumb{ background:rgba(150,100,255,.45); border-radius:8px; }
+  .legs::-webkit-scrollbar-thumb:hover{ background:rgba(150,100,255,.65); }
+
+  /* right panel: the map keeps its 960/600 ratio but may shrink (or letterbox via
+     max-height) so map + legend + tip always fit; nothing is cropped */
+  #map{
+    flex:0 1 auto;
+    min-height:0;
+    max-height:calc(100svh - 330px);
+  }
+  .legend, .view-hint{ flex:0 0 auto; }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{ transition:none !important; }
+}
+
+/* ---------- accessible custom dropdowns ----------
+   Native <select> popups always open downward, overflow the viewport on
+   laptop screens and render as unstylable OS menus (the last options were
+   unreachable). The two real <select> elements stay in the DOM as hidden
+   state-backed controls; their visible replacement is a custom listbox pair
+   built in app.js: a trigger <button> exactly where the select used to be,
+   plus a position:fixed <ul role="listbox"> appended to document.body (so no
+   ancestor overflow can clip it) that opens up or down by measured space. */
+
+/* The hidden state-backed selects: real HTMLSelectElements (.value settable,
+   synthetic 'change' events work) but out of the layout, out of the tab order
+   and invisible. Absolutely positioned inside .field so nothing shifts. */
+.sr-only-select{
+  position:absolute; width:1px; height:1px; margin:0; padding:0;
+  border:0 none; opacity:0; pointer-events:none;
+  appearance:none; -webkit-appearance:none; -moz-appearance:none;
+  background-image:none; outline:none; box-shadow:none; cursor:default;
+}
+
+/* The visible trigger — identical box to the old styled select (same font
+   size, padding, radius, chevron, focus ring) so the page layout is unchanged.
+   It must fully override the global decorative button{} rule. */
+button.dd-trigger{
+  display:block; width:100%; margin-top:0;
+  font:inherit; font-size:16px; font-weight:400; letter-spacing:normal;
+  text-align:left; line-height:1.45;
+  padding:8px 32px 8px 10px; color:#fbefff;
+  background-color:rgba(16,2,20,.65);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.5l4.5 4.5 4.5-4.5' fill='none' stroke='%23b49aff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 11px center;
+  border:1px solid rgba(150,100,255,.42);
+  border-radius:9px;
+  box-shadow:none;
+  transition:border-color .15s, box-shadow .15s;
+  cursor:pointer;
+}
+button.dd-trigger:hover{ filter:none; color:#fbefff; }
+button.dd-trigger:active{ transform:none; }
+button.dd-trigger:focus{ outline:none; }
+button.dd-trigger:focus-visible{
+  outline:none;
+  border-color:var(--purple);
+  box-shadow:0 0 0 3px rgba(150,100,255,.20), 0 0 16px rgba(150,100,255,.30);
+}
+button.dd-trigger[aria-expanded="true"]{
+  border-color:rgba(180,154,255,.8);
+  background-color:rgba(24,4,28,.8);
+}
+button.dd-trigger:disabled{ opacity:.55; cursor:not-allowed; }
+.dd-value{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding-right:2px; }
+.dd-trigger.is-placeholder .dd-value{ color:var(--muted-2); }
+
+/* The popup: fixed-positioned, on document.body, clamped to the viewport by
+   app.js (top/left/width/max-height are set inline on open). */
+.dd-popup{
+  position:fixed; z-index:1000; display:none;
+  margin:0; padding:6px; list-style:none;
+  font:inherit; font-size:15px; color:#e6d9ff;
+  background:rgba(16,2,20,.97);
+  border:1px solid rgba(150,100,255,.5);
+  border-radius:12px;
+  box-shadow:0 0 26px rgba(150,100,255,.25), 0 12px 30px rgba(0,0,0,.5);
+  overflow-y:auto; overflow-x:hidden;
+  overscroll-behavior:contain;
+  min-width:180px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(150,100,255,.55) transparent;
+}
+.dd-popup.dd-open{ display:block; animation:dd-in .12s ease-out; }
+@keyframes dd-in{ from{ opacity:.55; } }
+.dd-popup::-webkit-scrollbar{ width:8px; }
+.dd-popup::-webkit-scrollbar-track{ background:transparent; }
+.dd-popup::-webkit-scrollbar-thumb{ background:rgba(150,100,255,.45); border-radius:8px; }
+.dd-popup::-webkit-scrollbar-thumb:hover{ background:rgba(150,100,255,.65); }
+
+.dd-option{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:8px 11px; border-radius:8px;
+  border-left:2px solid transparent; /* reserved so selecting never shifts text */
+  color:#e6d9ff; cursor:pointer;
+}
+.dd-option.is-active{ background:rgba(157,108,245,.22); }
+.dd-option.is-selected{ border-left-color:var(--pink); color:var(--pink-soft); }
+.dd-option .dd-check{ font-weight:800; opacity:0; flex:0 0 auto; }
+.dd-option.is-selected .dd-check{ opacity:1; }
+
+@media (prefers-reduced-motion:reduce){
+  .dd-popup.dd-open{ animation:none; }
+}

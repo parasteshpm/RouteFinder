@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Logs, caches, temporary files
+*.log
+.cache/
+tmp/
+*.tmp
+
+# Local environment files
+.env
+.env.*
+
+# Internal working documents (kept locally, not published)
+AGENT_PROMPT*.md
+DELIVERY.md
+UI_UX_REFERENCE.md
+ui-reference/

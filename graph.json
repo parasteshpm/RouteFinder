@@ -1,0 +1,283 @@
+{
+  "directed": true,
+  "unit": "minutes",
+  "nodes": [
+    {
+      "id": "A",
+      "name": "School",
+      "x": 100,
+      "y": 75
+    },
+    {
+      "id": "B",
+      "name": "Library",
+      "x": 290,
+      "y": 75
+    },
+    {
+      "id": "C",
+      "name": "Park",
+      "x": 480,
+      "y": 75
+    },
+    {
+      "id": "D",
+      "name": "Market",
+      "x": 670,
+      "y": 75
+    },
+    {
+      "id": "E",
+      "name": "Tower",
+      "x": 860,
+      "y": 75
+    },
+    {
+      "id": "F",
+      "name": "Cafe",
+      "x": 100,
+      "y": 225
+    },
+    {
+      "id": "G",
+      "name": "Museum",
+      "x": 290,
+      "y": 225
+    },
+    {
+      "id": "H",
+      "name": "Stadium",
+      "x": 480,
+      "y": 225
+    },
+    {
+      "id": "I",
+      "name": "Pool",
+      "x": 670,
+      "y": 225
+    },
+    {
+      "id": "J",
+      "name": "Garden",
+      "x": 860,
+      "y": 225
+    },
+    {
+      "id": "K",
+      "name": "Station",
+      "x": 100,
+      "y": 375
+    },
+    {
+      "id": "L",
+      "name": "Arcade",
+      "x": 290,
+      "y": 375
+    },
+    {
+      "id": "M",
+      "name": "Plaza",
+      "x": 480,
+      "y": 375
+    },
+    {
+      "id": "N",
+      "name": "Cinema",
+      "x": 670,
+      "y": 375
+    },
+    {
+      "id": "O",
+      "name": "Lake",
+      "x": 860,
+      "y": 375
+    },
+    {
+      "id": "P",
+      "name": "Bakery",
+      "x": 100,
+      "y": 525
+    },
+    {
+      "id": "Q",
+      "name": "Studio",
+      "x": 290,
+      "y": 525
+    },
+    {
+      "id": "R",
+      "name": "Pier",
+      "x": 480,
+      "y": 525
+    },
+    {
+      "id": "S",
+      "name": "Mall",
+      "x": 670,
+      "y": 525
+    },
+    {
+      "id": "T",
+      "name": "Lighthouse",
+      "x": 860,
+      "y": 525
+    }
+  ],
+  "edges": [
+    {
+      "from": "A",
+      "to": "B",
+      "weight": 9
+    },
+    {
+      "from": "A",
+      "to": "F",
+      "weight": 2
+    },
+    {
+      "from": "F",
+      "to": "G",
+      "weight": 2
+    },
+    {
+      "from": "G",
+      "to": "B",
+      "weight": 1
+    },
+    {
+      "from": "B",
+      "to": "C",
+      "weight": 3
+    },
+    {
+      "from": "C",
+      "to": "D",
+      "weight": 6
+    },
+    {
+      "from": "D",
+      "to": "E",
+      "weight": 2
+    },
+    {
+      "from": "E",
+      "to": "J",
+      "weight": 3
+    },
+    {
+      "from": "J",
+      "to": "I",
+      "weight": 2
+    },
+    {
+      "from": "I",
+      "to": "D",
+      "weight": 1
+    },
+    {
+      "from": "I",
+      "to": "H",
+      "weight": 4
+    },
+    {
+      "from": "C",
+      "to": "H",
+      "weight": 2
+    },
+    {
+      "from": "H",
+      "to": "G",
+      "weight": 3
+    },
+    {
+      "from": "G",
+      "to": "L",
+      "weight": 4
+    },
+    {
+      "from": "L",
+      "to": "K",
+      "weight": 3
+    },
+    {
+      "from": "K",
+      "to": "F",
+      "weight": 5
+    },
+    {
+      "from": "K",
+      "to": "P",
+      "weight": 3
+    },
+    {
+      "from": "P",
+      "to": "Q",
+      "weight": 4
+    },
+    {
+      "from": "Q",
+      "to": "L",
+      "weight": 2
+    },
+    {
+      "from": "Q",
+      "to": "R",
+      "weight": 6
+    },
+    {
+      "from": "R",
+      "to": "M",
+      "weight": 2
+    },
+    {
+      "from": "M",
+      "to": "L",
+      "weight": 1
+    },
+    {
+      "from": "M",
+      "to": "H",
+      "weight": 3
+    },
+    {
+      "from": "M",
+      "to": "N",
+      "weight": 4
+    },
+    {
+      "from": "N",
+      "to": "I",
+      "weight": 3
+    },
+    {
+      "from": "J",
+      "to": "O",
+      "weight": 7
+    },
+    {
+      "from": "O",
+      "to": "N",
+      "weight": 2
+    },
+    {
+      "from": "O",
+      "to": "S",
+      "weight": 3
+    },
+    {
+      "from": "S",
+      "to": "T",
+      "weight": 5
+    },
+    {
+      "from": "N",
+      "to": "S",
+      "weight": 4
+    },
+    {
+      "from": "S",
+      "to": "R",
+      "weight": 2
+    }
+  ]
+}
